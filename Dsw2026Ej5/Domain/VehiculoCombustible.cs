@@ -25,9 +25,20 @@ public class VehiculoCombustible: Vehiculo
     {
         return litrosExtra;
     }
-
+    /*Los vehículos a combustible recorren una determinada cantidad de kilómetros
+    por litro de combustible, pero si tienen más de 5 años de antigüedad se les suma
+    una determinada cantidad de litros extra cada 15 km recorrido*/
     public override double CalcularConsumo(double kilometros)
     {
-        return kilometros * kilometrosPorLitro;
+        int anioActual = DateTime.Now.Year;
+        double consumoBase = kilometros / kilometrosPorLitro;
+        double consumoTotal = consumoBase;
+        if (anioActual - GetAnio() > 5)
+        {
+            double litrosExtraTotales = (kilometros / 15) * litrosExtra;
+            consumoTotal = consumoBase + litrosExtraTotales;
+
+        }
+        return consumoTotal;
+        }
     }
-}
